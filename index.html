@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>曾顺书籍分享空间</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 基础样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* 头部 */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+        }
+        
+        /* 推荐区域 */
+        .featured-section {
+            margin-bottom: 50px;
+        }
+        
+        .featured-section h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+        
+        .section-desc {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .featured-books {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .featured-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            border-top: 4px solid #4a6fa5;
+        }
+        
+        .featured-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .featured-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .featured-author {
+            color: #4a6fa5;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .featured-desc {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .read-more {
+            display: inline-block;
+            background: #4a6fa5;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .read-more:hover {
+            background: #2c5282;
+        }
+        
+        /* 全部书籍区域 */
+        .all-books-section {
+            margin-bottom: 50px;
+        }
+        
+        .all-books-section h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+        
+        .category-filter {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            padding: 10px 25px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .category-btn:hover {
+            border-color: #4a6fa5;
+            color: #4a6fa5;
+        }
+        
+        .category-btn.active {
+            background: #4a6fa5;
+            color: white;
+            border-color: #4a6fa5;
+        }
+        
+        .books-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .book-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .book-card h4 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1.3rem;
+        }
+        
+        .author {
+            color: #4a6fa5;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .desc {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            border-top: 1px solid #ddd;
+            margin-top: 60px;
+        }
+        
+        #totalCount {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        /* 状态信息 */
+        .loading, .error {
+            text-align: center;
+            padding: 40px;
+            color: #7f8c8d;
+            grid-column: 1 / -1;
+        }
+        
+        .error {
+            color: #e74c3c;
+        }
+        
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .featured-books {
+                grid-template-columns: 1fr;
+            }
+            
+            .books-container {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header>
+            <h1>我的图书分享空间</h1>
+            <p class="subtitle">探索、记录、分享每一本打动我的书</p>
+        </header>
+
+        <!-- 精选推荐区域 -->
+        <section class="featured-section">
+            <h2>精选推荐</h2>
+            <p class="section-desc">这些是我最想与你分享的好书</p>
+            
+            <div class="featured-books" id="featuredBooks">
+                <div class="loading">正在加载推荐书籍...</div>
+            </div>
+        </section>
+
+        <!-- 全部书籍区域 -->
+        <section class="all-books-section">
+            <h2>全部藏书</h2>
+            <p class="section-desc">按分类浏览我的藏书</p>
+            
+            <!-- 分类筛选 -->
+            <div class="category-filter">
+                <button class="category-btn active" data-category="全部">全部</button>
+                <button class="category-btn" data-category="文学小说">文学小说</button>
+                <button class="category-btn" data-category="历史社科">历史社科</button>
+                <button class="category-btn" data-category="科学技术">科学技术</button>
+            </div>
+            
+            <!-- 书籍展示 -->
+            <div class="books-container" id="booksContainer">
+                <div class="loading">正在加载书籍...</div>
+            </div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer>
+            <p>© 2025 我的图书分享。知识因分享而流动。</p>
+            <p>共收录 <span id="totalCount">0</span> 本图书 | Powered by GitHub Pages</p>
+        </footer>
+    </div>
+
+    <script>
+        // 主逻辑 - 加载和显示书籍
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('页面加载完成，开始加载书籍数据...');
+            loadBooks();
+            setupCategoryFilter();
+        });
+
+        // 加载书籍数据
+        async function loadBooks() {
+            try {
+                console.log('正在请求 books.json 文件...');
+                
+                // 使用当前页面的基础路径
+                const baseUrl = window.location.href.replace(/index\.html$/, '');
+                const booksUrl = baseUrl + 'books.json';
+                
+                console.log('请求URL:', booksUrl);
+                
+                const response = await fetch(booksUrl, {
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                console.log('响应状态:', response.status, response.statusText);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP错误! 状态码: ${response.status}`);
+                }
+                
+                const text = await response.text();
+                console.log('收到响应文本:', text.substring(0, 200) + '...');
+                
+                const books = JSON.parse(text);
+                
+                if (!Array.isArray(books)) {
+                    throw new Error('数据格式错误：books.json应该是一个数组');
+                }
+                
+                console.log('成功解析书籍:', books.length, '本');
+                displayBooks(books);
+                
+            } catch (error) {
+                console.error('加载书籍数据失败:', error);
+                showError('加载失败：请确保books.json文件存在且格式正确。错误：' + error.message);
+            }
+        }
+
+        // 显示书籍
+        function displayBooks(books) {
+            // 更新总数量
+            document.getElementById('totalCount').textContent = books.length;
+            
+            // 显示精选推荐书籍 (featured: true)
+            const featuredBooks = books.filter(book => book.featured === true);
+            console.log('精选推荐书籍:', featuredBooks.length, '本');
+            displayFeaturedBooks(featuredBooks);
+            
+            // 显示全部书籍
+            displayAllBooks(books);
+        }
+
+        // 显示精选推荐
+        function displayFeaturedBooks(featuredBooks) {
+            const container = document.getElementById('featuredBooks');
+            
+            if (featuredBooks.length === 0) {
+                container.innerHTML = '<div class="error">暂无推荐书籍，请检查books.json中的featured字段</div>';
+                return;
+            }
+            
+            container.innerHTML = featuredBooks.map(book => `
+                <div class="featured-card">
+                    <h3>${book.title}</h3>
+                    <p class="featured-author">作者：${book.author}</p>
+                    <p class="featured-desc">${book.description}</p>
+                    <a href="detail.html?id=${book.id}" class="read-more">
+                        阅读详情 →
+                    </a>
+                </div>
+            `).join('');
+        }
+
+        // 显示全部书籍
+        function displayAllBooks(books) {
+            const container = document.getElementById('booksContainer');
+            
+            if (books.length === 0) {
+                container.innerHTML = '<div class="loading">暂无书籍数据</div>';
+                return;
+            }
+            
+            container.innerHTML = books.map(book => `
+                <div class="book-card" data-category="${book.category}">
+                    <h4>${book.title}</h4>
+                    <p class="author">作者：${book.author}</p>
+                    <p class="desc">${book.description}</p>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                        <span style="background: #f0f7ff; color: #4a6fa5; padding: 4px 12px; border-radius: 12px; font-size: 0.85rem;">
+                            ${book.category}
+                        </span>
+                        <a href="detail.html?id=${book.id}" style="color: #4a6fa5; text-decoration: none; font-weight: 600; font-size: 0.9rem;">
+                            查看详情 →
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 设置分类筛选
+        function setupCategoryFilter() {
+            const buttons = document.querySelectorAll('.category-btn');
+            
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // 更新按钮状态
+                    buttons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // 获取选中的分类
+                    const category = this.getAttribute('data-category');
+                    filterBooksByCategory(category);
+                });
+            });
+        }
+
+        // 按分类筛选书籍
+        function filterBooksByCategory(category) {
+            const allCards = document.querySelectorAll('.book-card');
+            
+            allCards.forEach(card => {
+                if (category === '全部' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 显示错误
+        function showError(message) {
+            document.getElementById('featuredBooks').innerHTML = 
+                `<div class="error">${message}</div>`;
+            document.getElementById('booksContainer').innerHTML = '';
+        }
+    </script>
+</body>
+</html>
